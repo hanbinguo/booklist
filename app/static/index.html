@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booklist</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/discover">📚 Booklist</a>
+    <nav>
+      <a href="#/discover" data-tab="discover">Discover</a>
+      <a href="#/library" data-tab="library">My library <span id="lib-count" class="pill"></span></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Discover -->
+    <section id="view-discover" class="view">
+      <form id="search-form" class="search">
+        <input id="search-q" type="search" placeholder="Search by title, author or topic" autocomplete="off">
+        <select id="source" title="Where to look up books"></select>
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="chips" id="subject-chips"></div>
+
+      <h2 id="results-title">Trending today</h2>
+      <p id="results-status" class="muted"></p>
+      <div id="results" class="grid"></div>
+      <div class="pager">
+        <button id="prev" class="ghost" hidden>← Previous</button>
+        <span id="page-label" class="muted"></span>
+        <button id="next" class="ghost" hidden>Next →</button>
+      </div>
+    </section>
+
+    <!-- Library -->
+    <section id="view-library" class="view" hidden>
+      <div class="library-tools">
+        <input id="lib-q" type="search" placeholder="Filter your library">
+        <div class="chips" id="status-chips"></div>
+      </div>
+      <p id="lib-status" class="muted"></p>
+      <div id="library" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Book details -->
+  <dialog id="detail">
+    <article>
+      <button class="close" id="detail-close" aria-label="Close">✕</button>
+      <div class="detail-head">
+        <img id="d-cover" alt="">
+        <div>
+          <h2 id="d-title"></h2>
+          <p id="d-authors" class="muted"></p>
+          <p id="d-meta" class="muted small"></p>
+          <div id="d-actions" class="actions"></div>
+        </div>
+      </div>
+      <div id="d-subjects" class="chips small"></div>
+      <h3>Introduction</h3>
+      <p id="d-desc" class="desc"></p>
+      <a id="d-link" target="_blank" rel="noopener noreferrer" class="small">View on source site ↗</a>
+
+      <section id="d-notes-wrap" hidden>
+        <h3>My notes</h3>
+        <form id="note-form">
+          <textarea id="note-body" rows="3" placeholder="Write a note about this book…" required></textarea>
+          <button type="submit">Add note</button>
+        </form>
+        <ul id="d-notes" class="notes"></ul>
+      </section>
+    </article>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <template id="card-tpl">
+    <article class="card" tabindex="0">
+      <div class="cover"><img loading="lazy" alt=""></div>
+      <div class="card-body">
+        <h3 class="title"></h3>
+        <p class="authors muted small"></p>
+        <p class="blurb small"></p>
+        <div class="card-foot">
+          <span class="badge"></span>
+          <button class="add small-btn">+ Library</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

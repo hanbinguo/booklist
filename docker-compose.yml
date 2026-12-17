@@ -1,0 +1,19 @@
+services:
+  booklist:
+    build: .
+    image: booklist:latest
+    container_name: booklist
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      # openlibrary (default) or googlebooks
+      BOOK_SOURCE: ${BOOK_SOURCE:-openlibrary}
+      # Optional: a Google Books API key raises Google's rate limit.
+      GOOGLE_BOOKS_API_KEY: ${GOOGLE_BOOKS_API_KEY:-}
+    volumes:
+      # Your library and notes (SQLite) survive rebuilds and restarts.
+      - booklist-data:/data
+
+volumes:
+  booklist-data:
